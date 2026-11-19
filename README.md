@@ -15,8 +15,8 @@ Personal portfolio website showcasing my projects, skills, and experience.
 Clone the repository:
 
 ```bash
-git clone https://github.com/Rayyan-Oumlil/my-portfolio.git
-cd my-portfolio
+git clone https://github.com/Rayyan-Oumlil/MyPortfolio.git
+cd MyPortfolio
 ```
 
 Install dependencies:
