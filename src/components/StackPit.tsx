@@ -48,10 +48,10 @@ const StackPit = () => {
 
     const build = () => {
       if (!M || disposed) return;
-      const { Engine, Runner, Bodies, Composite, Events, Mouse, MouseConstraint } = M;
+      const { Engine, Runner, Bodies, Composite, Events, Mouse, MouseConstraint, Body } = M;
       const W = pit.clientWidth;
       const H = pit.clientHeight;
-      engine = Engine.create({ gravity: { x: 0, y: 1.1, scale: 0.0012 } });
+      engine = Engine.create({ gravity: { x: 0, y: 1.1, scale: 0.0022 } });
       const wall = (x: number, y: number, w: number, h: number) => Bodies.rectangle(x, y, w, h, { isStatic: true });
       Composite.add(engine.world, [
         wall(W / 2, H + 30, W + 200, 60),
@@ -62,13 +62,15 @@ const StackPit = () => {
       const bodies = els.map((el, i) => {
         const w = el.offsetWidth;
         const h = el.offsetHeight;
-        const b = Bodies.rectangle(60 + Math.random() * (W - 120), -80 - i * 38, w, h, {
+        const b = Bodies.rectangle(60 + Math.random() * (W - 120), -60 - i * 16, w, h, {
           chamfer: { radius: h / 2 },
           restitution: 0.35,
           friction: 0.35,
-          frictionAir: 0.012,
-          angle: (Math.random() - 0.5) * 0.8,
+          frictionAir: 0.008,
+          angle: (Math.random() - 0.5) * 0.3,
         }) as PillBody;
+        // heavy rotational inertia: pills tumble a little but settle upright and readable
+        Body.setInertia(b, b.inertia * 14);
         b._el = el; b._w = w; b._h = h;
         return b;
       });

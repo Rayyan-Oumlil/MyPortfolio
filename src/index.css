@@ -273,7 +273,7 @@ h2.section-title em {
   font-style: italic;
   color: var(--accent);
   font-weight: 400;
-  text-shadow: 0 0 40px var(--accent-glow);
+  text-shadow: none;
 }
 .hero-tagline {
   font-family: var(--display);
@@ -882,7 +882,7 @@ footer.site-footer {
 
 /* Hero name: per-letter, weight reacts to cursor */
 .hn-word { display: inline-block; white-space: nowrap; }
-.hn-mask { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.04em 0.09em 0.16em; margin: -0.04em -0.09em -0.16em; }
+.hn-mask { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.24em 0.09em 0.16em; margin: -0.24em -0.09em -0.16em; }
 .hn-ch { display: inline-block; font-variation-settings: "wght" 420; will-change: transform, font-variation-settings; }
 .hero-name { font-weight: 420; }
 
@@ -1069,7 +1069,7 @@ nav.top .nav-links, nav.top .clock { display: none; }
 .ccard { width: 196px; margin-left: -44px; padding: 16px; }
 .ccard:first-child { margin-left: 0; }
 .ccard-name { font-size: 20px; overflow-wrap: anywhere; }
-.pit { height: 380px; }
+.pit { height: 330px; }
 @media (max-width: 899px) { .ccard { margin-left: 0; } }
 nav.top { z-index: 95; }
 
@@ -1179,3 +1179,7 @@ nav.top { z-index: 95; }
   .contact-links a { justify-content: center; min-height: 52px; padding: 14px 10px; border: 1px solid var(--line-strong); border-radius: 14px; border-bottom-width: 1px; font-size: 13px; }
   .contact-links a:last-child { grid-column: 1 / -1; }
 }
+
+/* stack: back to the original pill look (no category dots) */
+.pit-filters button::before, .pit .pill::before { content: none; }
+@media (max-width: 899px) { .deck { scrollbar-width: none; } .deck::-webkit-scrollbar { display: none; } }

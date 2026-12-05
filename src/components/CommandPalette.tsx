@@ -21,7 +21,7 @@ const CommandPalette = () => {
     { id: "about", label: "About", hint: "go", run: go("about") },
     { id: "work", label: "Experience", hint: "go", run: go("work") },
     { id: "projects", label: "Projects", hint: "go", run: go("projects") },
-    { id: "awards", label: "Results", hint: "go", run: go("awards") },
+    { id: "awards", label: "Competitions", hint: "go", run: go("awards") },
     { id: "skills", label: "Stack & certifications", hint: "go", run: go("skills") },
     { id: "contact", label: "Contact", hint: "go", run: go("contact") },
     { id: "github", label: "GitHub", hint: "open ↗", run: ext("https://github.com/Rayyan-Oumlil") },

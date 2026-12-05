@@ -1,13 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLang } from "../context/LanguageContext";
-import { gsap, ScrollTrigger, countUp, prefersReducedMotion } from "../lib/motion";
-
-const STATS = [
-  { to: 4, suffix: "th", en: "of 22 universities at CS Games 2026", fr: "sur 22 universités aux CS Games 2026" },
-  { to: 7, prefix: "Top ", en: "of 150+ teams at PolyAI Code ML", fr: "sur 150+ équipes au PolyAI Code ML" },
-  { to: 400, suffix: "ms", en: "p95 geo-query latency on RoutIA, down from 1.8s", fr: "latence p95 des requêtes géo sur RoutIA, contre 1,8 s" },
-  { to: 2000, suffix: "+", en: "external users on RoutIA's 5 microservices", fr: "utilisateurs externes sur les 5 microservices de RoutIA" },
-];
+import { gsap, prefersReducedMotion } from "../lib/motion";
 
 const NOW_CARDS = [
   {
@@ -35,7 +28,6 @@ const LEAD = {
 const About = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const leadRef = useRef<HTMLParagraphElement>(null);
-  const statsRef = useRef<HTMLDivElement>(null);
   const { lang, t } = useLang();
 
   useEffect(() => {
@@ -66,11 +58,8 @@ const About = () => {
       }
     }, root);
 
-    const st = statsRef.current
-      ? ScrollTrigger.create({ trigger: statsRef.current, start: "top 85%", once: true, onEnter: () => countUp(statsRef.current!) })
-      : null;
 
-    return () => { observer.disconnect(); ctx.revert(); st?.kill(); };
+    return () => { observer.disconnect(); ctx.revert(); };
   }, [lang]);
 
   const lead = LEAD[lang].split(" ");
@@ -97,15 +86,6 @@ const About = () => {
             <div className="now-k">{c.k[lang]}</div>
             <div className="now-a">{c.a}</div>
             <div className="now-b">{c.b[lang]}</div>
-          </div>
-        ))}
-      </div>
-
-      <div className="stats reveal" ref={statsRef}>
-        {STATS.map((s) => (
-          <div className="stat" key={s.en}>
-            <div className="stat-num" data-to={s.to} data-dec={0} data-prefix={s.prefix ?? ""} data-suffix={s.suffix ?? ""}>0</div>
-            <div className="stat-lbl">{lang === "fr" ? s.fr : s.en}</div>
           </div>
         ))}
       </div>

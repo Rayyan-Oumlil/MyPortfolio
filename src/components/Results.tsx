@@ -93,12 +93,12 @@ const Results = () => {
     <section id="awards" ref={sectionRef}>
       <div className="section-header reveal">
         <span className="idx">05 /</span>
-        <span>{t("Results", "Résultats")}</span>
+        <span>{t("Competitions", "Compétitions")}</span>
         <span className="line" />
         <span>// {t("hover a row", "survolez une ligne")}</span>
       </div>
       <h2 className="section-title reveal">
-        {lang === "fr" ? <>Résultats<em>.</em></> : <>Results<em>.</em></>}
+        {lang === "fr" ? <>Compétitions<em>.</em></> : <>Competitions<em>.</em></>}
       </h2>
 
       <div className="board reveal" role="table" aria-label={t("Competition results", "Résultats de compétitions")}>

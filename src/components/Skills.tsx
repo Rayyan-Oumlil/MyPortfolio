@@ -31,11 +31,6 @@ const Skills = () => {
       <h2 className="section-title reveal">
         {lang === "fr" ? <>Stack technique<em>.</em></> : <>Technical stack<em>.</em></>}
       </h2>
-      <p className="section-sub reveal">
-        {lang === "fr"
-          ? "Les outils que j'utilise, regroupés par catégorie. Choisissez une catégorie pour la mettre en évidence, ou attrapez et lancez les pastilles."
-          : "The tools I work with, grouped by category. Pick a category to highlight it, or grab and throw the pills around."}
-      </p>
 
       <div className="reveal">
         <StackPit />
