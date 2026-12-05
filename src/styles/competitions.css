@@ -8,13 +8,13 @@
 
 .comp-item:hover, .comp-item.on { color: var(--fg); padding-left: 16px; background: linear-gradient(90deg, var(--accent-soft), transparent 75%); }
 
-.comp-n { font-family: var(--mono); font-size: 11px; color: var(--fg-dimmer); }
+.comp-n { font-family: var(--mono); font-size: 11px; color: var(--fg-faint); }
 
 .comp-item.on .comp-n { color: var(--accent); }
 
 .comp-name { font-family: var(--display); font-weight: 500; font-size: clamp(20px, 2.3vw, 30px); letter-spacing: -0.025em; line-height: 1.1; }
 
-.comp-res { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-dimmer); }
+.comp-res { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-faint); }
 
 .comp-item.on .comp-res { color: var(--accent); }
 

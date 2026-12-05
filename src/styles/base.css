@@ -19,6 +19,7 @@ b, strong { font-weight: bolder; }
   --fg: #ededed;
   --fg-dim: #8a8a8a;
   --fg-dimmer: #555;
+  --fg-faint: #7a7a7a; /* text-safe: 4.6:1 on --bg, unlike --fg-dimmer */
   --line: rgba(255,255,255,0.08);
   --line-strong: rgba(255,255,255,0.16);
   --accent: #F97316;

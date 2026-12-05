@@ -68,7 +68,7 @@ footer.site-footer {
   display: flex; justify-content: space-between;
   font-family: var(--mono);
   font-size: 11px;
-  color: var(--fg-dimmer);
+  color: var(--fg-faint);
   text-transform: uppercase;
   letter-spacing: 0.14em;
   position: relative;

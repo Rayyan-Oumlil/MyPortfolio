@@ -89,7 +89,7 @@
 
 .pmedia-bar i { width: 7px; height: 7px; border-radius: 50%; background: #2c2c2c; }
 
-.pmedia-bar span { margin-left: 8px; padding: 3px 12px; border-radius: 999px; background: #0b0b0b; font-family: var(--mono); font-size: 10px; letter-spacing: .03em; color: var(--fg-dimmer); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 75%; }
+.pmedia-bar span { margin-left: 8px; padding: 3px 12px; border-radius: 999px; background: #0b0b0b; font-family: var(--mono); font-size: 10px; letter-spacing: .03em; color: var(--fg-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 75%; }
 
 .pmedia-view { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; padding: 0; border: 0; background: #0b0b0b; cursor: zoom-in; }
 
@@ -183,3 +183,5 @@
   .proj { --gutter: max(40px, calc((100vw - 1320px) / 2)); max-width: none; padding-inline: var(--gutter); }
   .proj-viewport { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
 }
+
+@media (pointer: coarse) { .pcard-links a { min-height: 36px; } }

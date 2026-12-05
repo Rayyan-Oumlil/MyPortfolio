@@ -45,7 +45,7 @@
 
 .hero-meta .meta-block { display: flex; flex-direction: column; gap: 6px; }
 
-.hero-meta .meta-block span:first-child { color: var(--fg-dimmer); }
+.hero-meta .meta-block span:first-child { color: var(--fg-faint); }
 
 .hero-meta .meta-block span:last-child { color: var(--fg); }
 
