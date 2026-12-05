@@ -12,6 +12,7 @@ import Skills from "../components/Skills";
 import Contact from "../components/Contact";
 import CommandPalette from "../components/CommandPalette";
 import MobileDock from "../components/MobileDock";
+import ScrollProgress from "../components/ScrollProgress";
 import Footer from "../components/Footer";
 
 const Index = () => {
@@ -73,6 +74,7 @@ const Index = () => {
 
         <CommandPalette />
         <MobileDock />
+        <ScrollProgress />
         <Footer />
       </div>
     </LanguageProvider>
