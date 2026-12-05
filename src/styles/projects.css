@@ -177,3 +177,9 @@
 @keyframes caret { 50% { opacity: 0; } }
 
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* Desktop: the card track spans the whole window, while the heading stays aligned with the other sections */
+@media (min-width: 900px) {
+  .proj { --gutter: max(40px, calc((100vw - 1320px) / 2)); max-width: none; padding-inline: var(--gutter); }
+  .proj-viewport { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+}

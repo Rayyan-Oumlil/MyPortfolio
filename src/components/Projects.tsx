@@ -207,7 +207,8 @@ const Projects = () => {
       const stage = root.querySelector<HTMLElement>(".proj-stage")!;
       const track = root.querySelector<HTMLElement>(".proj-track")!;
       const bar = root.querySelector<HTMLElement>(".proj-progress i")!;
-      const distance = () => Math.max(0, track.scrollWidth - window.innerWidth + 80);
+      const gutter = () => parseFloat(getComputedStyle(track.parentElement!).paddingLeft) || 40;
+      const distance = () => Math.max(0, track.scrollWidth - window.innerWidth + 40 + gutter());
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
