@@ -89,3 +89,6 @@
 }
 
 .pill[hidden]{display:none !important}
+
+/* 10 credentials no longer fit the column: scroll sideways instead of overflowing the page */
+.deck { overflow-x: auto; padding-right: 64px; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
