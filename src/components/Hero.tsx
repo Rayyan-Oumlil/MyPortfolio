@@ -1,15 +1,11 @@
 import { useEffect, useRef } from "react";
-import * as THREE from "three";
+
+import HeroName from "./HeroName";
 import { useLang } from "../context/LanguageContext";
 
-const Hero = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { t } = useLang();
+type Three = typeof import("three");
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
+function setupScene(THREE: Three, canvas: HTMLCanvasElement): () => void {
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
@@ -97,6 +93,7 @@ const Hero = () => {
     let animId: number;
 
     const animate = () => {
+      if (scrollProgress > 0.95 || document.hidden) { animId = requestAnimationFrame(animate); return; }
       const t = clock.getElapsedTime();
       mouse.x += (mouse.tx - mouse.x) * 0.05;
       mouse.y += (mouse.ty - mouse.y) * 0.05;
@@ -122,7 +119,7 @@ const Hero = () => {
       canvas.style.opacity = String(Math.max(0, 1 - scrollProgress * 1.1));
 
       renderer.render(scene, camera);
-      animId = requestAnimationFrame(animate);
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) animId = requestAnimationFrame(animate);
     };
     animate();
 
@@ -132,8 +129,29 @@ const Hero = () => {
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("scroll", onScroll);
+      scene.traverse((o) => {
+        const m = o as unknown as { geometry?: { dispose(): void }; material?: { dispose(): void } | { dispose(): void }[] };
+        m.geometry?.dispose();
+        if (Array.isArray(m.material)) m.material.forEach((x) => x.dispose());
+        else m.material?.dispose();
+      });
       renderer.dispose();
+      renderer.forceContextLoss();
     };
+}
+
+const Hero = () => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const { t } = useLang();
+
+  // three.js is ~500 kB: load it after first paint instead of blocking the page
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    let cancelled = false;
+    let dispose = () => {};
+    import("three").then((THREE) => { if (!cancelled) dispose = setupScene(THREE, canvas); });
+    return () => { cancelled = true; dispose(); };
   }, []);
 
   return (
@@ -151,13 +169,11 @@ const Hero = () => {
           </div>
         </div>
 
-        <h1 className="hero-name">
-          Rayyan <em>Oumlil</em>.
-        </h1>
+        <HeroName />
         <p className="hero-tagline">
           {t(
-            "Full Stack Engineer building production-grade AI systems. Currently shipping at National Bank of Canada.",
-            "Ingénieur Full Stack qui construit des systèmes IA en production. Actuellement à la Banque Nationale du Canada."
+            "Full-stack engineer building AI systems. Currently an intern at National Bank of Canada.",
+            "Ingénieur full-stack qui construit des systèmes IA. Actuellement stagiaire à la Banque Nationale du Canada."
           )}
         </p>
 
@@ -168,7 +184,7 @@ const Hero = () => {
             <span>02 →</span>
           </div>
           <div className="availability">
-            {t("Currently shipping — National Bank of Canada", "En poste — Banque Nationale du Canada")}
+            {t("Currently at National Bank of Canada", "Actuellement à la Banque Nationale du Canada")}
           </div>
         </div>
       </div>

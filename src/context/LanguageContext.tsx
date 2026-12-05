@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 type Lang = "en" | "fr";
 
@@ -16,9 +16,13 @@ const LanguageContext = createContext<LanguageContextValue>({
 
 export const LanguageProvider = ({ children }: { children: React.ReactNode }) => {
   const [lang, setLang] = useState<Lang>("en");
-  const t = (en: string, fr: string) => (lang === "fr" ? fr : en);
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  const value = useMemo(
+    () => ({ lang, setLang, t: (en: string, fr: string) => (lang === "fr" ? fr : en) }),
+    [lang]
+  );
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t }}>
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   );
