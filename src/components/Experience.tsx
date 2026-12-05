@@ -84,7 +84,9 @@ const Experience = () => {
   const detailRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState("nbc");
   const [openM, setOpenM] = useState("nbc");
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const fmtDates = (d: string) =>
+    lang === "fr" ? d.replace("Present", "aujourd'hui").replace("Sep", "sept.").replace("Apr", "avr.").replace("Mar", "mars") : d;
 
   useEffect(() => {
     const root = sectionRef.current;
@@ -175,7 +177,7 @@ const Experience = () => {
           return (
             <div key={r.id} className={"xm-card" + (open ? " open" : "")}>
               <button className="xm-head" aria-expanded={open} onClick={() => setOpenM(open ? "" : r.id)}>
-                <span className="xm-dates">{r.dates}</span>
+                <span className="xm-dates">{fmtDates(r.dates)}</span>
                 <span className="xm-org">{r.org}</span>
                 <span className="xm-role">{r.role}</span>
                 <b aria-hidden="true">{open ? "−" : "+"}</b>
@@ -198,7 +200,7 @@ const Experience = () => {
 
       <div className="xd" id="tl-detail" ref={detailRef} key={current.id}>
         <div className="xd-head">
-          <div className="xd-meta">{current.dates}</div>
+          <div className="xd-meta">{fmtDates(current.dates)}</div>
           <h3 className="xd-org">{current.org}</h3>
           <div className="xd-role">{current.role}</div>
           <div className="xd-meta">{current.place}</div>

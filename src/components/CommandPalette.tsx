@@ -36,7 +36,7 @@ const CommandPalette = () => {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
+      const t = e.target instanceof Element ? e.target : null;
       const typing = t?.closest("input, textarea, select, [contenteditable]") || (t !== document.body && t?.closest("a, button, [tabindex]"));
       if ((e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
         e.preventDefault();

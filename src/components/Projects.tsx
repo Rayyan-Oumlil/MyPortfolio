@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useLang } from "../context/LanguageContext";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "../lib/motion";
 import ProjectViewer, { type Shot } from "./ProjectViewer";
-import MoreWork from "./MoreWork";
 
 const PROJECTS: {
   tag: string;
@@ -103,6 +102,57 @@ const PROJECTS: {
       { label: "Live", href: "https://custo-flow.vercel.app" },
       { label: "GitHub", href: "https://github.com/Rayyan-Oumlil/CustoFlow" },
     ],
+  },
+  {
+    tag: "Full-stack · Course project",
+    title: "MaVille",
+    host: "localhost:3000",
+    shots: [{ src: "/projects/maville-overview.webp", alt: "MaVille resident dashboard: problem and project counters, activity chart, recent problems" }],
+    headline: "Roadwork coordination for Montréal",
+    line: "Residents report problems, providers apply, city agents validate. Real-time WebSocket alerts and role-based access.",
+    chips: ["Spring Boot", "Next.js", "PostgreSQL", "Docker"],
+    links: [{ label: "GitHub", href: "https://github.com/Rayyan-Oumlil/MaVille-ift2255" }],
+  },
+  {
+    tag: "Microservices",
+    title: "Taskify",
+    host: "docker compose",
+    art: "code",
+    headline: "A task manager in Go microservices",
+    line: "Four-plus independent services behind an API gateway, one database per service.",
+    chips: ["Go", "Gin", "Next.js", "PostgreSQL"],
+    links: [{ label: "GitHub", href: "https://github.com/Rayyan-Oumlil/Taskify" }],
+  },
+  {
+    tag: "Multi-agent",
+    title: "BuyBuddy",
+    host: "langgraph",
+    art: "code",
+    headline: "A shopping assistant that compares prices",
+    line: "LangGraph agents handle query understanding, product search and price comparison.",
+    chips: ["FastAPI", "React", "LangGraph"],
+    links: [{ label: "GitHub", href: "https://github.com/Rayyan-Oumlil/BuyBuddy" }],
+  },
+  {
+    tag: "Computer vision",
+    title: "Emotion Detection",
+    host: "fastapi · websocket",
+    shots: [{ src: "/projects/emotion-confusion.webp", alt: "Confusion matrix of the emotion classifier on the test set" }],
+    headline: "Real-time emotion detection",
+    line: "A CNN trained on FER2013 classifies seven emotions from a webcam, in a desktop GUI or over a FastAPI WebSocket.",
+    chips: ["PyTorch", "OpenCV", "FastAPI"],
+    links: [{ label: "GitHub", href: "https://github.com/Rayyan-Oumlil/EmotionDetectionSystem" }],
+  },
+  {
+    tag: "Hackathon · PolyAI",
+    title: "Oil Price Predictor",
+    host: "finbert · xgboost",
+    art: "code",
+    headline: "Oil price direction from the news",
+    line: "FinBERT sentiment on 10,000+ articles plus time-series features, 68% directional accuracy. Team project.",
+    chips: ["PyTorch", "FinBERT", "XGBoost"],
+    proof: "Top 7 of 150+ teams",
+    links: [{ label: "GitHub (team)", href: "https://github.com/19ndc2/News_Based_Oil_Price_Predictor" }],
   },
 ];
 
@@ -250,8 +300,6 @@ const Projects = () => {
 
       <div className="proj-progress"><i /></div>
       </div>
-
-      <MoreWork />
 
       {view && PROJECTS[view.p].shots && (
         <ProjectViewer

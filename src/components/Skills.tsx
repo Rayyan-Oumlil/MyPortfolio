@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { useLang } from "../context/LanguageContext";
 import StackPit from "./StackPit";
 import CertDeck from "./CertDeck";
+import { CERTS } from "../lib/certs";
 
 const Skills = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -39,7 +40,7 @@ const Skills = () => {
       <div className="section-header reveal" style={{ marginTop: 96 }}>
         <span>{t("Certifications", "Certifications")}</span>
         <span className="line" />
-        <span>// 7</span>
+        <span>// {CERTS.length}</span>
       </div>
       <div className="reveal">
         <CertDeck />

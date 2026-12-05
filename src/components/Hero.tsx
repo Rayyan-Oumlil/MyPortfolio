@@ -175,11 +175,11 @@ const Hero = () => {
       <div className="hero-content">
         <div className="hero-meta">
           <div className="meta-block">
-            <span>// Status</span>
-            <span>Currently at BNC</span>
+            <span>// {t("Status", "Statut")}</span>
+            <span>{t("Currently at BNC", "Actuellement à la BNC")}</span>
           </div>
           <div className="meta-block" style={{ textAlign: "right" }}>
-            <span>// Based in</span>
+            <span>// {t("Based in", "Basé à")}</span>
             <span>45.5019° N, 73.5674° W</span>
           </div>
         </div>

@@ -16,8 +16,15 @@ const MobileDock = () => {
   const [active, setActive] = useState("");
 
   useEffect(() => {
+    // Track which sections sit under the reading line, so the highlight clears
+    // again when the visitor scrolls back up to the hero.
+    const inView = new Set<string>();
     const obs = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); }),
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? inView.add(e.target.id) : inView.delete(e.target.id)));
+        const current = ITEMS.filter((i) => inView.has(i.id)).pop();
+        setActive(current ? current.id : "");
+      },
       { rootMargin: "-45% 0px -50% 0px" }
     );
     ITEMS.forEach((i) => { const el = document.getElementById(i.id); if (el) obs.observe(el); });
