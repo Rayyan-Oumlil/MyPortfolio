@@ -15,7 +15,8 @@ const ITEMS: Item[] = [
     en: "Municipal roadwork platform. Spring Boot API with real-time WebSocket alerts and role-based access.",
     fr: "Plateforme municipale de travaux routiers. API Spring Boot, alertes WebSocket en temps réel et accès par rôle.",
     chips: ["Spring Boot", "Next.js", "PostgreSQL", "Docker"],
-    links: [{ label: "Live", href: "https://ma-ville-ift2255.vercel.app/" }],
+    thumb: { src: "/projects/maville-overview.webp", alt: "MaVille resident dashboard: problem and project counters, activity chart, recent problems" },
+    links: [{ label: "GitHub", href: "https://github.com/Rayyan-Oumlil/MaVille-ift2255" }],
   },
   {
     title: "Taskify",
