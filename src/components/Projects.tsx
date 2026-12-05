@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLang } from "../context/LanguageContext";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "../lib/motion";
 import ProjectViewer, { type Shot } from "./ProjectViewer";
+import MoreWork from "./MoreWork";
 
 const PROJECTS: {
   tag: string;
@@ -249,6 +250,8 @@ const Projects = () => {
 
       <div className="proj-progress"><i /></div>
       </div>
+
+      <MoreWork />
 
       {view && PROJECTS[view.p].shots && (
         <ProjectViewer
