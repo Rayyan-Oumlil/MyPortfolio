@@ -23,7 +23,6 @@ const Index = () => {
       if (bgGrid) bgGrid.style.transform = `translate3d(0, ${(window.scrollY * 0.15) % 32}px, 0)`;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-
     const stopScroll = initScroll();
 
     // keep pinned / triggered positions correct when fonts load or layout above them changes
@@ -45,7 +44,7 @@ const Index = () => {
 
     return () => {
       window.removeEventListener("scroll", onScroll);
-        revealObserver.disconnect();
+      revealObserver.disconnect();
       stopScroll();
       ro?.disconnect();
       clearTimeout(tm);

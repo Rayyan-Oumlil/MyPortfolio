@@ -4,11 +4,11 @@ import { gsap, ScrollTrigger, prefersReducedMotion } from "../lib/motion";
 const CERTS = [
   { issuer: "AWS", name: "Cloud Practitioner", logo: null as string | null },
   { issuer: "AWS", name: "AI Practitioner", logo: null },
-  { issuer: "NVIDIA", name: "Generative AI LLMs", sub: "NCA-GENL prep", logo: "/nvidia.png", url: "https://www.coursera.org/account/accomplishments/specialization/certificate/E78WREH80WBT", cta: "Certificate" },
-  { issuer: "Oracle", name: "OCI Architect Associate", logo: "/oracle.png", url: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=348CBC5F3147F8A0DE830CEB2B033A3934E1AA3C2405F280F8F4BE2D28ADDD20", cta: "Badge" },
-  { issuer: "Oracle", name: "OCI Foundations Associate", logo: "/oracle.png" },
-  { issuer: "Oracle", name: "Generative AI Professional", logo: "/oracle.png" },
-  { issuer: "Oracle", name: "AI Foundations Associate", logo: "/oracle.png" },
+  { issuer: "NVIDIA", name: "Generative AI LLMs", sub: "NCA-GENL prep", logo: "/certs/nvidia.png", url: "https://www.coursera.org/account/accomplishments/specialization/certificate/E78WREH80WBT", cta: "Certificate" },
+  { issuer: "Oracle", name: "OCI Architect Associate", logo: "/certs/oracle.png", url: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=348CBC5F3147F8A0DE830CEB2B033A3934E1AA3C2405F280F8F4BE2D28ADDD20", cta: "Badge" },
+  { issuer: "Oracle", name: "OCI Foundations Associate", logo: "/certs/oracle.png" },
+  { issuer: "Oracle", name: "Generative AI Professional", logo: "/certs/oracle.png" },
+  { issuer: "Oracle", name: "AI Foundations Associate", logo: "/certs/oracle.png" },
 ] as { issuer: string; name: string; sub?: string; logo: string | null; url?: string; cta?: string }[];
 
 /**

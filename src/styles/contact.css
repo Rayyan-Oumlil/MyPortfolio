@@ -1,0 +1,90 @@
+/* Contact and footer */
+
+.contact-section {
+  text-align: center;
+  padding: 180px 40px;
+  max-width: none;
+}
+
+.contact-section h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(56px, 9vw, 140px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin-bottom: 32px;
+}
+
+.contact-section h2 em { font-style: italic; color: var(--accent); }
+
+.email-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--fg);
+  text-decoration: none;
+  padding: 18px 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  transition: all 0.3s;
+  margin-bottom: 60px;
+}
+
+.email-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #0a0a0a;
+  box-shadow: 0 0 40px var(--accent-glow);
+}
+
+.email-btn .arrow { transition: transform 0.3s; }
+
+.email-btn:hover .arrow { transform: translateX(4px); }
+
+.contact-links {
+  display: flex; justify-content: center; gap: 32px;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.contact-links a {
+  color: var(--fg-dim);
+  text-decoration: none;
+  transition: color 0.2s;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 4px;
+}
+
+.contact-links a:hover { color: var(--accent); border-color: var(--accent); }
+
+footer.site-footer {
+  padding: 32px 40px;
+  border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--fg-dimmer);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  position: relative;
+  z-index: 5;
+}
+
+.contact-links a { min-height: 24px; min-width: 24px; padding-top: 5px; padding-bottom: 5px; display: inline-flex; align-items: center; }
+
+@media (max-width: 700px) {
+  .contact-section h2 { font-size: clamp(44px, 14vw, 64px); }
+  .email-btn { display: flex; width: 100%; justify-content: space-between; padding: 20px 22px; font-size: 16px; overflow-wrap: anywhere; }
+  .contact-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+  .contact-links a { justify-content: center; min-height: 52px; padding: 14px 10px; border: 1px solid var(--line-strong); border-radius: 14px; border-bottom-width: 1px; font-size: 13px; }
+  .contact-links a:last-child { grid-column: 1 / -1; }
+  .contact-section { padding-top: 64px; padding-bottom: 40px; }
+  footer.site-footer { padding-bottom: 20px; }
+  .contact-links a, .email-btn { transition: transform .18s ease, background .25s, border-color .25s, color .25s; }
+  .contact-links a:active, .email-btn:active { transform: scale(.975); }
+}
