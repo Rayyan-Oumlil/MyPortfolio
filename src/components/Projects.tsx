@@ -221,7 +221,7 @@ const Projects = () => {
                     <span className="pmedia-hint">{p.shots.length > 1 ? `${p.shots.length} ${t("shots", "captures")} ↗` : t("View ↗", "Voir ↗")}</span>
                   </button>
                 ) : (
-                  <div className={"pmedia-view art-" + p.art} aria-hidden="true">
+                  <div className={"pmedia-view art-wrap"} aria-hidden="true">
                     {p.art === "ring"
                       ? <div className="art-ring">{[0, 1, 2, 3, 4, 5].map((n) => <b key={n} style={{ "--n": n } as React.CSSProperties} />)}<em>6</em></div>
                       : <div className="art-code"><span>{"{ }"}</span><i /></div>}
