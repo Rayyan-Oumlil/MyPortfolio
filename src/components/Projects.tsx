@@ -1,6 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLang } from "../context/LanguageContext";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "../lib/motion";
+import ProjectViewer, { type Shot } from "./ProjectViewer";
 
 const PROJECTS: {
   tag: string;
@@ -8,12 +9,20 @@ const PROJECTS: {
   line: string;
   chips: string[];
   proof?: string;
+  host: string;
+  shots?: Shot[];
+  art?: "ring" | "code";
   title: string;
   links: { label: string; href: string }[];
 }[] = [
   {
     tag: "B2B · Open source · Solo",
     title: "OpenProxyAI",
+    host: "openproxyai.com",
+    shots: [
+      { src: "/projects/openproxyai-console.webp", alt: "Admin console: the model registry, with data class, regions and retention per model" },
+      { src: "/projects/openproxyai-site.webp", alt: "openproxyai.com: an in-browser demo that stops a Social Security number before it reaches the model" },
+    ],
     headline: "Enterprise LLM gateway",
     line: "One governed API in front of OpenAI, Anthropic, Azure and Mistral. Built solo and open source.",
     chips: ["SSO & SCIM", "Team budgets", "Stripe billing", "MCP guardrails"],
@@ -25,6 +34,8 @@ const PROJECTS: {
   {
     tag: "Open source · PyPI",
     title: "agent-jit",
+    host: "pypi.org/project/agent-jit-runtime",
+    art: "code",
     headline: "Compiles LLM agents into code",
     line: "Repeated tool-call traces become guarded Python, with fallback to the agent when something drifts.",
     chips: ["Write-ahead journal", "Blocked 12/12 bad writes"],
@@ -34,6 +45,8 @@ const PROJECTS: {
   {
     tag: "Datathon 2026 · Co-built",
     title: "Smart Finance Hub",
+    host: "localhost",
+    shots: [{ src: "/projects/smartfinancehub-markets.webp", alt: "Markets view: live indices and an S&P 500 heatmap sized by market cap" }],
     headline: "An AI investor that can't invent numbers",
     line: "An orchestrator plus seven subagents. Every figure comes from tested code, and replies with unsourced numbers are rejected.",
     chips: ["Bedrock Guardrail", "Undoable actions"],
@@ -43,6 +56,8 @@ const PROJECTS: {
   {
     tag: "C++ · Quant",
     title: "RiskEngine-CPP",
+    host: "localhost",
+    shots: [{ src: "/projects/riskengine-dashboard.webp", alt: "Local dashboard: Black-Scholes, binomial trees and Monte Carlo cross-checked side by side" }],
     headline: "Options pricing & risk in C++",
     line: "Black-Scholes, binomial and Monte Carlo, with VaR and stress tests on the 2008 and 2020 crashes.",
     chips: ["Greeks", "Race-free under ThreadSanitizer"],
@@ -52,6 +67,11 @@ const PROJECTS: {
   {
     tag: "Datathon 2025",
     title: "ReguAI",
+    host: "localhost:8501",
+    shots: [
+      { src: "/projects/reguai-dashboard.webp", alt: "Portfolio dashboard: S&P 500 market cap by sector" },
+      { src: "/projects/reguai-impact.webp", alt: "Impact analysis: free-cash-flow and risk-premium distributions" },
+    ],
     headline: "From regulation to portfolio impact",
     line: "Reads global regulations and scores their effect on S&P 500 firms.",
     chips: ["RAG", "LegalBERT", "AWS Bedrock"],
@@ -61,6 +81,8 @@ const PROJECTS: {
   {
     tag: "Hackathon · MILA",
     title: "CareCircle",
+    host: "6 agents",
+    art: "ring",
     headline: "Six agents for mental-health first responders",
     line: "Early detection, assessment and referral for students in distress.",
     chips: ["CrewAI", "Multi-agent"],
@@ -70,6 +92,8 @@ const PROJECTS: {
   {
     tag: "Multi-agent",
     title: "CustoFlow",
+    host: "custo-flow.vercel.app",
+    shots: [{ src: "/projects/custoflow-dashboard.webp", alt: "Support dashboard: interactions, satisfaction and the five agents' workloads" }],
     headline: "Support that answers in seconds",
     line: "Five agents handle routing, memory and ticketing for customer queries.",
     chips: ["Google ADK", "FAISS"],
@@ -84,6 +108,7 @@ const PROJECTS: {
 const Projects = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const { lang, t } = useLang();
+  const [view, setView] = useState<{ p: number; i: number } | null>(null);
 
   useEffect(() => {
     const root = sectionRef.current;
@@ -128,22 +153,26 @@ const Projects = () => {
     const mm = gsap.matchMedia();
     mm.add("(min-width: 900px)", () => {
       if (reduce) return;
+      const stage = root.querySelector<HTMLElement>(".proj-stage")!;
       const track = root.querySelector<HTMLElement>(".proj-track")!;
       const bar = root.querySelector<HTMLElement>(".proj-progress i")!;
       const distance = () => Math.max(0, track.scrollWidth - window.innerWidth + 80);
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
-          trigger: root,
+          trigger: stage,
           pin: true,
+          pinSpacing: true,
           scrub: 0.6,
-          start: "top top",
+          // centre the cards on screen; on short screens, pin just under the nav instead
+          start: () => (stage.offsetHeight > window.innerHeight - 110 ? "top 90px" : "center center"),
           end: () => "+=" + distance(),
           invalidateOnRefresh: true,
         },
       })
         .to(track, { x: () => -distance() }, 0)
-        .fromTo(bar, { scaleX: 0 }, { scaleX: 1 }, 0);
+        .fromTo(bar, { scaleX: 0 }, { scaleX: 1 }, 0)
+        .fromTo(root.querySelectorAll(".pmedia-view img"), { xPercent: -5 }, { xPercent: 5 }, 0);
 
       const cards = Array.from(root.querySelectorAll<HTMLElement>(".pcard"));
       const onFocus = (i: number) => () => {
@@ -174,6 +203,7 @@ const Projects = () => {
         {lang === "fr" ? <>Projets<em>.</em></> : <>Projects<em>.</em></>}
       </h2>
 
+      <div className="proj-stage">
       <div className="proj-viewport">
         <div className="proj-track">
           {PROJECTS.map((p, i) => (
@@ -182,6 +212,21 @@ const Projects = () => {
               <div className="pcard-top">
                 <span>{String(i + 1).padStart(2, "0")}</span>
                 <span>{p.tag}</span>
+              </div>
+              <div className={"pmedia" + (p.art ? " is-art" : "")}>
+                <div className="pmedia-bar"><i /><i /><i /><span>{p.host}</span></div>
+                {p.shots ? (
+                  <button className="pmedia-view" onClick={() => setView({ p: i, i: 0 })} aria-label={`Open ${p.title} screenshots`}>
+                    <img src={p.shots[0].src} alt={p.shots[0].alt} loading="lazy" decoding="async" width={1400} height={875} />
+                    <span className="pmedia-hint">{p.shots.length > 1 ? `${p.shots.length} ${t("shots", "captures")} ↗` : t("View ↗", "Voir ↗")}</span>
+                  </button>
+                ) : (
+                  <div className={"pmedia-view art-" + p.art} aria-hidden="true">
+                    {p.art === "ring"
+                      ? <div className="art-ring">{[0, 1, 2, 3, 4, 5].map((n) => <b key={n} style={{ "--n": n } as React.CSSProperties} />)}<em>6</em></div>
+                      : <div className="art-code"><span>{"{ }"}</span><i /></div>}
+                  </div>
+                )}
               </div>
               <h3 className="pcard-headline">{p.headline}</h3>
               <p className="pcard-line">{p.line}</p>
@@ -203,6 +248,17 @@ const Projects = () => {
       </div>
 
       <div className="proj-progress"><i /></div>
+      </div>
+
+      {view && PROJECTS[view.p].shots && (
+        <ProjectViewer
+          title={PROJECTS[view.p].title}
+          shots={PROJECTS[view.p].shots!}
+          index={view.i}
+          onIndex={(i) => setView({ p: view.p, i })}
+          onClose={() => setView(null)}
+        />
+      )}
     </section>
   );
 };
