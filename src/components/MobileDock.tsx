@@ -27,7 +27,7 @@ const MobileDock = () => {
   return (
     <nav className="dock" aria-label="Quick navigation">
       {ITEMS.map((i) => (
-        <button key={i.id} className={active === i.id ? "on" : ""} aria-current={active === i.id ? "true" : undefined} onClick={() => scrollToId(i.id)}>
+        <button key={i.id} className={active === i.id ? "on" : ""} aria-current={active === i.id ? "true" : undefined} onClick={() => { navigator.vibrate?.(8); scrollToId(i.id); }}>
           <i />
           {lang === "fr" ? i.fr : i.en}
         </button>

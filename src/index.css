@@ -1265,3 +1265,43 @@ nav.top { z-index: 95; }
   .pv-frame { max-width: none; max-height: none; flex: 0 0 auto; }
   .pv-frame img { max-width: none; max-height: none; width: 860px; }
 }
+
+/* ---- v9: phone polish ---- */
+@media (max-width: 700px) {
+  /* hero: globe up top, name and one line of text pinned to the bottom */
+  .hero { min-height: 560px; align-items: flex-end; padding: 0 20px calc(116px + env(safe-area-inset-bottom)); }
+  .hero-content { padding-top: 0; }
+  .hero-meta { display: none; }
+  .hero-name { font-size: clamp(56px, 18vw, 84px); margin-bottom: 14px; }
+  .hero-tagline { font-size: 17px; line-height: 1.4; max-width: 30ch; }
+  .hero-bottom { margin-top: 18px; }
+  .hero-bottom .scroll-indicator { display: none; }
+  .availability { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: rgba(10,10,10,.6); backdrop-filter: blur(8px); font-size: 10.5px; }
+
+  /* shorter page, less text */
+  section { padding-top: 56px; padding-bottom: 56px; }
+  .section-header { margin-bottom: 20px; }
+  h2.section-title { font-size: clamp(40px, 12.5vw, 54px); margin-bottom: 8px; }
+  .about-lead--solo { font-size: 24px; margin-bottom: 28px; }
+  .about-lead--solo .w.more { display: none; }
+  .now-grid { margin-bottom: 20px; }
+  .pcard-line { display: none; }
+  .pcard-chips { margin-top: 10px; }
+  .comp { margin-top: 28px; }
+  .comp-stage { height: 330px; }
+  .comp-item { padding: 15px 4px; }
+  .comp-name { font-size: 18px; }
+  .xm-card { border-radius: 16px; }
+  .xm-head { padding: 16px 52px 16px 16px; }
+  .xm-org { font-size: 21px; }
+  .pit.is-static { padding: 14px; min-height: 150px; }
+  .contact-section { padding-top: 64px; padding-bottom: 40px; }
+  footer.site-footer { padding-bottom: 20px; }
+
+  /* touch feedback */
+  .pcard, .xm-card, .now-card, .comp-item, .contact-links a, .email-btn, .dock button, .pit-filters button { transition: transform .18s ease, background .25s, border-color .25s, color .25s; }
+  .pcard:active, .xm-card:active, .now-card:active, .contact-links a:active, .email-btn:active { transform: scale(.975); }
+  .comp-item:active { background: var(--accent-soft); }
+}
+
+.pill[hidden]{display:none !important}

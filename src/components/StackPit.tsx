@@ -34,7 +34,7 @@ const StackPit = () => {
     if (!pit) return;
     const physical =
       window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 700px)").matches && !prefersReducedMotion();
-    if (!physical) { setMode("static"); return; }
+    if (!physical) { setMode("static"); setFocus((f) => f ?? "lang"); return; }
 
     const els = Array.from(pit.querySelectorAll<HTMLElement>(".pill"));
     let M: typeof MatterNS | null = null;
@@ -154,7 +154,7 @@ const StackPit = () => {
             className={focus === g.key ? "on" : ""}
             data-g={g.key}
             aria-pressed={focus === g.key}
-            onClick={() => setFocus((f) => (f === g.key ? null : g.key))}
+            onClick={() => setFocus((f) => (mode === "static" ? g.key : f === g.key ? null : g.key))}
           >
             {g.label}
           </button>
@@ -162,7 +162,7 @@ const StackPit = () => {
       </div>
       <div className={cls} ref={pitRef}>
         {pills.map((p) => (
-          <span key={p.tag} className={"pill" + (focus === p.group ? " lit" : "")} data-g={p.group}>
+          <span key={p.tag} className={"pill" + (focus === p.group ? " lit" : "")} data-g={p.group} hidden={mode === "static" && !!focus && focus !== p.group}>
             {p.tag}
           </span>
         ))}

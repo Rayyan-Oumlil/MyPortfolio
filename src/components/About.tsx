@@ -62,7 +62,11 @@ const About = () => {
     return () => { observer.disconnect(); ctx.revert(); };
   }, [lang]);
 
-  const lead = LEAD[lang].split(" ");
+  // phones show only the first sentence; the rest is hidden by CSS
+  const lead = (() => {
+    let more = false;
+    return LEAD[lang].split(" ").map((w) => { const o = { w, more }; if (/[.!?]$/.test(w)) more = true; return o; });
+  })();
 
   return (
     <section id="about" ref={sectionRef}>
@@ -75,8 +79,8 @@ const About = () => {
       <h2 className="section-title reveal">{t("About me", "À propos")}<em>.</em></h2>
 
       <p className="about-lead about-lead--solo" ref={leadRef} aria-label={LEAD[lang]}>
-        {lead.map((w, i) => (
-          <span className="w" key={i} aria-hidden="true">{w}{" "}</span>
+        {lead.map((o, i) => (
+          <span className={"w" + (o.more ? " more" : "")} key={i} aria-hidden="true">{o.w}{" "}</span>
         ))}
       </p>
 

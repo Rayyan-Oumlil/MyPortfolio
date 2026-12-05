@@ -67,6 +67,10 @@ function setupScene(THREE: Three, canvas: HTMLCanvasElement): () => void {
       if (w === 0 || h === 0) return;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
+      // phones: a smaller globe parked in the upper half, name and text below it
+      const phone = w < 700;
+      camera.zoom = phone ? 0.52 : 1;
+      if (phone) camera.setViewOffset(w, h, 0, h * 0.22, w, h); else camera.clearViewOffset();
       camera.updateProjectionMatrix();
     };
     resize();
@@ -82,6 +86,15 @@ function setupScene(THREE: Three, canvas: HTMLCanvasElement): () => void {
       mouse.ty = -(e.clientY / window.innerHeight) * 2 + 1;
     };
     window.addEventListener("mousemove", onMouseMove);
+    // touch: drag a finger over the hero to spin the globe
+    const onTouch = (e: TouchEvent) => {
+      const t0 = e.touches[0];
+      if (!t0) return;
+      mouse.tx = (t0.clientX / window.innerWidth) * 2 - 1;
+      mouse.ty = -(t0.clientY / window.innerHeight) * 2 + 1;
+    };
+    window.addEventListener("touchmove", onTouch, { passive: true });
+    window.addEventListener("touchstart", onTouch, { passive: true });
 
     let scrollProgress = 0;
     const onScroll = () => {
@@ -128,6 +141,8 @@ function setupScene(THREE: Three, canvas: HTMLCanvasElement): () => void {
       ro.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("touchmove", onTouch);
+      window.removeEventListener("touchstart", onTouch);
       window.removeEventListener("scroll", onScroll);
       scene.traverse((o) => {
         const m = o as unknown as { geometry?: { dispose(): void }; material?: { dispose(): void } | { dispose(): void }[] };
